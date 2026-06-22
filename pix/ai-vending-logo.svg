@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300">
+  <!-- Background -->
+  <rect width="600" height="300" fill="#ffffff"/>
+  
+  <!-- Logo Circle -->
+  <circle cx="100" cy="150" r="70" fill="none" stroke="#0066aa" stroke-width="8"/>
+  <circle cx="100" cy="150" r="55" fill="none" stroke="#0066aa" stroke-width="3"/>
+  
+  <!-- IIEE Text inside circle -->
+  <text x="100" y="145" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#0066aa">IIEE</text>
+  <text x="100" y="165" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#0066aa">PCSIR</text>
+  
+  <!-- Title -->
+  <text x="250" y="85" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="#00a8e8">AI Smart Vending</text>
+  <text x="250" y="140" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="#00a8e8">System</text>
+  
+  <!-- Subtitle -->
+  <text x="250" y="180" font-family="Arial, sans-serif" font-size="16" fill="#666666">Institute of Industrial Electronics</text>
+  <text x="250" y="205" font-family="Arial, sans-serif" font-size="16" fill="#666666">Engineering (IIEE) PCSIR</text>
+</svg>

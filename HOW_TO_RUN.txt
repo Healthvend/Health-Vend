@@ -1,0 +1,24 @@
+🎯 TO RUN YOUR DASHBOARD:
+
+✅ WINDOWS USERS - EASIEST WAY:
+   → Double-click: RUN.bat
+
+✅ OR FROM TERMINAL:
+   → python server.py
+
+✅ THEN OPEN IN BROWSER:
+   → http://localhost:8000/
+
+📊 DASHBOARD: http://localhost:8000/dashboard.html
+🔌 API: http://localhost:8000/api/health
+
+✨ Features:
+- Real-time statistics
+- Product management
+- Inventory tracking
+- Supabase integration
+- IIEE PCSIR branding
+
+🛑 To stop: Press Ctrl+C
+
+All files are ready. Just run RUN.bat or python server.py!

@@ -1,0 +1,74 @@
+[
+  {
+    "customer_number": "CUS001",
+    "customer_name": "Ahmed Khan",
+    "product_name": "Protein Shake",
+    "amount": 150,
+    "machine_id": "VM-001",
+    "created_at": "2026-06-22T08:48:53.126615+00:00"
+  },
+  {
+    "customer_number": "CUS001",
+    "customer_name": "Ahmed Khan",
+    "product_name": "Apple Juice",
+    "amount": 80,
+    "machine_id": "VM-002",
+    "created_at": "2026-06-22T08:48:53.126631+00:00"
+  },
+  {
+    "customer_number": "CUS002",
+    "customer_name": "Sara Ali",
+    "product_name": "Energy Bar",
+    "amount": 120,
+    "machine_id": "VM-001",
+    "created_at": "2026-06-22T08:48:53.126635+00:00"
+  },
+  {
+    "customer_number": "CUS002",
+    "customer_name": "Sara Ali",
+    "product_name": "Mineral Water",
+    "amount": 50,
+    "machine_id": "VM-001",
+    "created_at": "2026-06-22T08:48:53.126638+00:00"
+  },
+  {
+    "customer_number": "CUS002",
+    "customer_name": "Sara Ali",
+    "product_name": "Protein Shake",
+    "amount": 150,
+    "machine_id": "VM-003",
+    "created_at": "2026-06-22T08:48:53.126646+00:00"
+  },
+  {
+    "customer_number": "CUS002",
+    "customer_name": "Sara Ali",
+    "product_name": "Green Tea",
+    "amount": 70,
+    "machine_id": "VM-002",
+    "created_at": "2026-06-22T08:48:53.126649+00:00"
+  },
+  {
+    "customer_number": "CUS002",
+    "customer_name": "Sara Ali",
+    "product_name": "Nuts Pack",
+    "amount": 200,
+    "machine_id": "VM-001",
+    "created_at": "2026-06-22T08:48:53.126652+00:00"
+  },
+  {
+    "customer_number": "CUS003",
+    "customer_name": "Bilal Mahmood",
+    "product_name": "Mineral Water",
+    "amount": 50,
+    "machine_id": "VM-002",
+    "created_at": "2026-06-22T08:48:53.126654+00:00"
+  },
+  {
+    "customer_number": "CUS001",
+    "customer_name": "Ahmed Khan",
+    "product_name": "Chips",
+    "amount": 99.0,
+    "machine_id": "VM-009",
+    "created_at": "2026-06-22T09:23:23.478314+00:00"
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "supabase": {
+    "url": "https://achejbhaihhbmcloijqb.supabase.co",
+    "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFjaGVqYmhhaWhoYm1jbG9panFiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg4MzAxMjEsImV4cCI6MjA5NDQwNjEyMX0.Rn-aAhRwPuO48yHOO1yljtj1eE7rhc7vGOwUsvXU_GQ",
+    "apiVersion": "v1",
+    "project_id": "achejbhaihhbmcloijqb",
+    "account": {
+      "email": "healthvend43407@gmail.com",
+      "password": "Health_vend_43407"
+    }
+  },
+  "api": {
+    "baseUrl": "http://localhost:8000/api",
+    "timeout": 5000,
+    "endpoints": {
+      "auth": "/auth",
+      "products": "/products",
+      "inventory": "/inventory",
+      "transactions": "/transactions",
+      "users": "/users",
+      "health": "/health",
+      "stats": "/stats"
+    }
+  },
+  "app": {
+    "name": "Unified Vending Dashboard",
+    "subtitle": "IIEE PCSIR",
+    "logo": "assets/img/iiee-pcsir-logo.svg",
+    "theme": "professional",
+    "primaryColor": "#075985",
+    "secondaryColor": "#0d9fd8",
+    "version": "1.0.0"
+  },
+  "database": {
+    "type": "supabase",
+    "tables": {
+      "products": "products",
+      "inventory": "inventory",
+      "transactions": "transactions",
+      "users": "users",
+      "profiles": "profiles"
+    }
+  },
+  "demo": {
+    "enabled": false,
+    "useMockData": false
+  },
+  "production": {
+    "enabled": true,
+    "supabase_cloud": true
+  }
+}

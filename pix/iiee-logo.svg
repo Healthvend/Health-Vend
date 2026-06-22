@@ -1,0 +1,42 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Outer blue circle with gear teeth -->
+  <defs>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#075985;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0d7fa8;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Main circle -->
+  <circle cx="100" cy="100" r="95" fill="url(#blueGrad)" />
+  
+  <!-- Gear pattern (simplified) -->
+  <circle cx="100" cy="100" r="90" fill="none" stroke="#0d7fa8" stroke-width="3" opacity="0.3" />
+  
+  <!-- Inner circle -->
+  <circle cx="100" cy="100" r="70" fill="white" />
+  
+  <!-- IIEE text -->
+  <text x="100" y="95" font-size="32" font-weight="bold" text-anchor="middle" fill="#075985" font-family="Arial, sans-serif">IIEE</text>
+  
+  <!-- PCSIR text below -->
+  <text x="100" y="115" font-size="12" font-weight="bold" text-anchor="middle" fill="#075985" font-family="Arial, sans-serif">PCSIR</text>
+  
+  <!-- Decorative dots (nodes) -->
+  <circle cx="60" cy="40" r="4" fill="#075985" />
+  <circle cx="90" cy="25" r="4" fill="#075985" />
+  <circle cx="130" cy="30" r="4" fill="#075985" />
+  <circle cx="155" cy="55" r="4" fill="#075985" />
+  <circle cx="170" cy="90" r="4" fill="#075985" />
+  <circle cx="160" cy="135" r="4" fill="#075985" />
+  <circle cx="125" cy="165" r="4" fill="#075985" />
+  <circle cx="75" cy="172" r="4" fill="#075985" />
+  <circle cx="35" cy="155" r="4" fill="#075985" />
+  <circle cx="25" cy="110" r="4" fill="#075985" />
+  
+  <!-- Connecting lines (network effect) -->
+  <line x1="60" y1="40" x2="90" y2="25" stroke="#075985" stroke-width="1" opacity="0.3" />
+  <line x1="90" y1="25" x2="130" y2="30" stroke="#075985" stroke-width="1" opacity="0.3" />
+  <line x1="130" y1="30" x2="155" y2="55" stroke="#075985" stroke-width="1" opacity="0.3" />
+  <line x1="155" y1="55" x2="170" y2="90" stroke="#075985" stroke-width="1" opacity="0.3" />
+</svg>

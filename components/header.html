@@ -1,0 +1,194 @@
+<!-- Unified Vending Dashboard - Header with Logo -->
+<header class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+  <div class="container-fluid">
+    <!-- Logo and Brand -->
+    <a class="navbar-brand d-flex align-items-center" href="/">
+      <img 
+        src="assets/img/iiee-pcsir-logo.png" 
+        alt="IIEE PCSIR Logo" 
+        class="navbar-logo"
+        width="45"
+        height="45"
+        loading="lazy"
+      >
+      <span class="brand-text ms-3">
+        <strong>Vending Dashboard</strong>
+        <small class="d-block text-light">IIEE PCSIR</small>
+      </span>
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button 
+      class="navbar-toggler" 
+      type="button" 
+      data-bs-toggle="collapse" 
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav" 
+      aria-expanded="false" 
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navigation Menu -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="/dashboard">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/products">Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/inventory">Inventory</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/transactions">Transactions</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a 
+            class="nav-link dropdown-toggle" 
+            href="#" 
+            id="userDropdown" 
+            role="button" 
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <i class="fas fa-user-circle"></i> Account
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" href="/profile">Profile</a></li>
+            <li><a class="dropdown-item" href="/settings">Settings</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#" id="logoutBtn">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- Quick Stats Section -->
+<section class="bg-light py-3 border-bottom">
+  <div class="container-fluid">
+    <div class="row g-3">
+      <div class="col-md-3">
+        <div class="stat-box">
+          <h6 class="text-muted mb-2">Active Machines</h6>
+          <h3 id="activeMachines" class="text-primary">--</h3>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-box">
+          <h6 class="text-muted mb-2">Total Revenue</h6>
+          <h3 id="totalRevenue" class="text-success">--</h3>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-box">
+          <h6 class="text-muted mb-2">Pending Orders</h6>
+          <h3 id="pendingOrders" class="text-warning">--</h3>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-box">
+          <h6 class="text-muted mb-2">Low Stock Items</h6>
+          <h3 id="lowStockItems" class="text-danger">--</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .navbar-logo {
+    border-radius: 50%;
+    background: white;
+    padding: 2px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .brand-text {
+    color: white !important;
+    font-weight: 600;
+  }
+
+  .brand-text small {
+    font-size: 0.75rem;
+    font-weight: 400;
+    opacity: 0.9;
+  }
+
+  .stat-box {
+    background: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+  }
+
+  .stat-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  @media (max-width: 768px) {
+    .navbar-logo {
+      width: 40px !important;
+      height: 40px !important;
+    }
+
+    .brand-text {
+      font-size: 0.9rem;
+    }
+
+    .brand-text small {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Initialize header and load stats
+  document.addEventListener('DOMContentLoaded', function() {
+    loadDashboardStats();
+    setupLogout();
+  });
+
+  async function loadDashboardStats() {
+    if (!window.API) {
+      console.warn('API not initialized yet');
+      return;
+    }
+
+    try {
+      // Fetch stats from API
+      const stats = await fetch('/api/stats').then(r => r.json());
+      
+      document.getElementById('activeMachines').textContent = stats.activeMachines || 0;
+      document.getElementById('totalRevenue').textContent = '$' + (stats.totalRevenue || 0).toFixed(2);
+      document.getElementById('pendingOrders').textContent = stats.pendingOrders || 0;
+      document.getElementById('lowStockItems').textContent = stats.lowStockItems || 0;
+    } catch (error) {
+      console.error('Failed to load dashboard stats:', error);
+    }
+  }
+
+  function setupLogout() {
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        if (window.API && window.API.auth) {
+          const result = await window.API.auth.logout();
+          if (result.success) {
+            window.location.href = '/login';
+          }
+        }
+      });
+    }
+  }
+
+  // Refresh stats every 30 seconds
+  setInterval(loadDashboardStats, 30000);
+</script>

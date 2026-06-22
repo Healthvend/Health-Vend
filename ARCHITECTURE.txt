@@ -1,0 +1,232 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║               VENDING DASHBOARD - ARCHITECTURE DIAGRAM                            ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+
+                              YOUR BROWSER
+                         (Chrome, Firefox, Safari)
+                                  │
+                                  │
+                    ┌─────────────┴─────────────┐
+                    │                           │
+              ┌─────▼──────┐          ┌────────▼─────┐
+              │ index.html │          │  Dashboard   │
+              │ (Frontend) │          │  Interface   │
+              └─────┬──────┘          └────────┬─────┘
+                    │                         │
+                    │   HTTP Requests         │
+                    └─────────────┬───────────┘
+                                  │
+                    ┌─────────────▼─────────────┐
+                    │   run_server.py           │
+                    │   (Python HTTP Server)    │
+                    │   Port: 8000              │
+                    └─────────────┬─────────────┘
+                                  │
+                ┌─────────────────┼─────────────────┐
+                │                 │                 │
+        ┌──────▼──────┐  ┌───────▼────────┐  ┌────▼──────────┐
+        │ Static Files │  │  API Handler   │  │  Config/Env   │
+        │ (HTML,CSS,JS)│  │  (api_handler) │  │  (.env, .json)│
+        └──────────────┘  └───────┬────────┘  └───────────────┘
+                                  │
+                    ┌─────────────▼─────────────┐
+                    │   Supabase Client         │
+                    │ (js/supabase-api.js)      │
+                    └─────────────┬─────────────┘
+                                  │
+                ┌─────────────────▼─────────────────┐
+                │                                   │
+                │   SUPABASE CLOUD (Backend)        │
+                │   ══════════════════════════      │
+                │                                   │
+        ┌───────▼────────┐              ┌──────────▼────────┐
+        │  PostgreSQL DB │              │  Authentication   │
+        │  ────────────  │              │  ──────────────   │
+        │  • products    │              │  • User login     │
+        │  • inventory   │              │  • JWT tokens     │
+        │  • transactions│              │  • Roles/access   │
+        │  • users       │              │                   │
+        └────────────────┘              └───────────────────┘
+                │                              │
+                └──────────────┬───────────────┘
+                               │
+                    ┌──────────▼──────────┐
+                    │  Storage Service    │
+                    │  ────────────────   │
+                    │  • Logo images      │
+                    │  • Product photos   │
+                    │  • Machine pictures │
+                    └─────────────────────┘
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+                        DATA FLOW DIAGRAM
+
+User Action (e.g., "View Dashboard")
+        │
+        ├─ Browser sends HTTP GET to http://localhost:8000/api/stats
+        │
+        ├─ run_server.py receives request
+        │
+        ├─ api_handler.py processes request
+        │
+        ├─ js/supabase-api.js calls Supabase
+        │
+        ├─ Supabase executes SQL query on PostgreSQL
+        │
+        ├─ Database returns results
+        │
+        ├─ Supabase sends JSON back to server
+        │
+        ├─ api_handler.py formats response
+        │
+        ├─ HTTP 200 OK with JSON data
+        │
+        └─ Frontend updates UI with dashboard stats
+           (activeMachines, totalRevenue, etc.)
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+                      FILE ORGANIZATION
+
+Unified-Vending-Dashboard/
+│
+├── 📄 run_server.py          ← Start the server here
+│   └─ Runs Python HTTP server on port 8000
+│
+├── 📄 api_handler.py         ← Supabase backend integration
+│   └─ Connects to Supabase, handles API calls
+│
+├── 📄 index.html             ← Main dashboard page
+│   └─ Home page users see
+│
+├── 📁 js/                    ← JavaScript files
+│   ├─ supabase-api.js        ← Supabase client setup
+│   └─ app.js                 ← Application logic
+│
+├── 📁 css/                   ← Stylesheets
+│   └─ style.css              ← Dashboard styling
+│
+├── 📁 assets/                ← Images and logos
+│   ├─ img/
+│   │   └─ iiee-pcsir-logo.png ← YOUR UNIVERSITY LOGO
+│   └─ pix/
+│       └─ (slideshow images)
+│
+├── 📁 components/            ← Reusable components
+│   └─ header.html            ← Header with logo
+│
+├── 📄 config.json            ← Configuration settings
+│   └─ Supabase credentials
+│
+├── 📄 .env                   ← Environment variables (CREATE THIS)
+│   └─ API keys and settings
+│
+├── 📄 .env.example           ← Template for .env
+│
+├── 📄 SUPABASE_SETUP.md      ← How to set up Supabase
+│
+├── 📄 INTEGRATION.md         ← Integration guide
+│
+└── 📄 SETUP_SUMMARY.txt      ← Quick reference
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+                        API REQUEST EXAMPLE
+
+Request:
+  GET /api/stats HTTP/1.1
+  Host: localhost:8000
+  Accept: application/json
+
+Response:
+  HTTP/1.1 200 OK
+  Content-Type: application/json
+  
+  {
+    "activeMachines": 3,
+    "totalRevenue": 1250.50,
+    "pendingOrders": 5,
+    "lowStockItems": 2,
+    "timestamp": "2026-01-10T15:30:00Z"
+  }
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+                      SUPABASE COMPONENTS
+
+┌─ SUPABASE PROJECT ────────────────────────────────────────┐
+│                                                             │
+│  ┌─ Database (PostgreSQL) ──────────────────────────────┐ │
+│  │                                                       │ │
+│  │  TABLE: products                                    │ │
+│  │  ├─ id (UUID)                                       │ │
+│  │  ├─ name (Text)                                     │ │
+│  │  ├─ price (Decimal)                                 │ │
+│  │  └─ image_url (Text)                                │ │
+│  │                                                       │ │
+│  │  TABLE: inventory                                   │ │
+│  │  ├─ id (UUID)                                       │ │
+│  │  ├─ product_id (FK)                                 │ │
+│  │  ├─ quantity (Integer)                              │ │
+│  │  └─ location (Text)                                 │ │
+│  │                                                       │ │
+│  │  TABLE: transactions                                │ │
+│  │  ├─ id (UUID)                                       │ │
+│  │  ├─ user_id (FK)                                    │ │
+│  │  ├─ product_id (FK)                                 │ │
+│  │  └─ amount (Decimal)                                │ │
+│  │                                                       │ │
+│  └─ Row Level Security (RLS) Enabled ──────────────────┘ │
+│                                                             │
+│  ┌─ Authentication (JWT) ────────────────────────────────┐ │
+│  │  ├─ Email/Password login                            │ │
+│  │  ├─ User roles (Admin, Customer, Operator)          │ │
+│  │  └─ Session management                              │ │
+│  └──────────────────────────────────────────────────────┘ │
+│                                                             │
+│  ┌─ Storage ────────────────────────────────────────────┐ │
+│  │  ├─ Logo images                                      │ │
+│  │  ├─ Product photos                                   │ │
+│  │  └─ Machine pictures                                 │ │
+│  └──────────────────────────────────────────────────────┘ │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+                       AUTHENTICATION FLOW
+
+1. User enters credentials (admin@example.com, password)
+                    │
+2. Frontend sends to Supabase auth endpoint
+                    │
+3. Supabase validates credentials
+                    │
+4. Returns JWT token if valid
+                    │
+5. Frontend stores token in localStorage/sessionStorage
+                    │
+6. All subsequent API calls include JWT token
+                    │
+7. Supabase verifies token & user permissions
+                    │
+8. Returns data based on Row Level Security policies
+                    │
+9. If unauthorized → returns 401 Unauthorized
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+Need help? Check these files:
+  → SUPABASE_SETUP.md (Detailed setup)
+  → INTEGRATION.md (Step-by-step guide)
+  → SETUP_SUMMARY.txt (Quick checklist)
+
+════════════════════════════════════════════════════════════════════════════════

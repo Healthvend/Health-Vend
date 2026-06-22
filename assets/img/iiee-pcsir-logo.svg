@@ -1,0 +1,40 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .gear-outer { fill: #075985; }
+      .gear-inner { fill: #0d9fd8; }
+      .text-main { font-size: 18px; font-weight: bold; fill: white; }
+      .text-sub { font-size: 8px; fill: white; }
+      .circle-text { font-size: 6px; fill: #075985; font-weight: bold; }
+    </style>
+  </defs>
+  
+  <!-- Outer circle with gear pattern -->
+  <circle cx="100" cy="100" r="95" fill="none" stroke="#075985" stroke-width="2"/>
+  
+  <!-- Inner blue circle -->
+  <circle cx="100" cy="100" r="85" fill="#0d9fd8" opacity="0.1"/>
+  
+  <!-- Center circle -->
+  <circle cx="100" cy="100" r="60" fill="white" stroke="#075985" stroke-width="2"/>
+  
+  <!-- IEEE text -->
+  <text x="100" y="95" text-anchor="middle" class="text-main">IEEE</text>
+  
+  <!-- PCSIR text -->
+  <text x="100" y="115" text-anchor="middle" class="text-sub">PCSIR</text>
+  
+  <!-- Decorative dots around circle -->
+  <circle cx="100" cy="30" r="3" fill="#075985"/>
+  <circle cx="165" cy="50" r="3" fill="#075985"/>
+  <circle cx="170" cy="100" r="3" fill="#075985"/>
+  <circle cx="165" cy="150" r="3" fill="#075985"/>
+  <circle cx="100" cy="170" r="3" fill="#075985"/>
+  <circle cx="35" cy="150" r="3" fill="#075985"/>
+  <circle cx="30" cy="100" r="3" fill="#075985"/>
+  <circle cx="35" cy="50" r="3" fill="#075985"/>
+  
+  <!-- Outer text arc (simulated) -->
+  <text x="50" y="25" class="circle-text">INSTITUTE OF ELECTRICAL &amp; ELECTRONICS</text>
+  <text x="140" y="185" class="circle-text">PAKISTAN COUNCIL SCIENTIFIC &amp; INDUSTRIAL</text>
+</svg>
